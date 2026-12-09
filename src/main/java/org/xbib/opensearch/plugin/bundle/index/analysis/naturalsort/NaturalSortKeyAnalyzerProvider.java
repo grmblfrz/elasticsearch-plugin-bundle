@@ -34,7 +34,7 @@ public class NaturalSortKeyAnalyzerProvider extends AbstractIndexAnalyzerProvide
     }
 
     protected static Collator createCollator(Settings settings) {
-        return Collator.getInstance(new Locale(settings.get("locale", Locale.getDefault().toString())));
+        return Collator.getInstance(Locale.of(settings.get("locale", Locale.getDefault().toString())));
     }
 
     @Override
