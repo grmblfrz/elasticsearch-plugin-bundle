@@ -1,6 +1,5 @@
 package org.xbib.opensearch.plugin.bundle.index.mapper.langdetect;
 
-import com.fasterxml.jackson.core.Base64Variants;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.apache.lucene.document.Field;
@@ -20,25 +19,17 @@ import org.opensearch.common.xcontent.support.XContentMapValues;
 import org.opensearch.core.xcontent.XContentBuilder;
 import org.opensearch.core.xcontent.XContentParser;
 import org.opensearch.index.analysis.NamedAnalyzer;
-import org.opensearch.index.mapper.FieldMapper;
-import org.opensearch.index.mapper.FieldNamesFieldMapper;
-import org.opensearch.index.mapper.MappedFieldType;
-import org.opensearch.index.mapper.Mapper;
-import org.opensearch.index.mapper.MapperParsingException;
-import org.opensearch.index.mapper.ParseContext;
-import org.opensearch.index.mapper.SimpleMappedFieldType;
-import org.opensearch.index.mapper.TextSearchInfo;
-import org.opensearch.index.mapper.ValueFetcher;
+import org.opensearch.index.mapper.*;
 import org.opensearch.index.query.QueryShardContext;
 import org.opensearch.search.lookup.SearchLookup;
 import org.xbib.opensearch.plugin.bundle.common.langdetect.LangdetectService;
 import org.xbib.opensearch.plugin.bundle.common.langdetect.Language;
 import org.xbib.opensearch.plugin.bundle.common.langdetect.LanguageDetectionException;
+import tools.jackson.core.Base64Variants;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.util.*;
-import java.util.stream.Collectors;
 
 /**
  * Language detection field mapper.
@@ -106,7 +97,7 @@ public class LangdetectMapper extends FieldMapper {
                 }
             } catch (Exception e) {
                 // Try to decode manually because of
-                // com.fasterxml.jackson.core.JsonParseException: Current token (VALUE_STRING) not VALUE_EMBEDDED_OBJECT,
+                // tool.jackson.core.StreamReadException: Current token (VALUE_STRING) not VALUE_EMBEDDED_OBJECT,
                 // can not access as binary
                 try {
                     byte[] b = Base64Variants.getDefaultVariant().decode(parser.text());
